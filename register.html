@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Register Passkey</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="center-box">
+  <h2>REGISTER BIOMETRIC ACCESS</h2>
+  <p>Press button to register fingerprint</p>
+
+  <button onclick="registerPasskey()">REGISTER PASSKEY</button>
+</div>
+
+<script>
+async function registerPasskey() {
+  try {
+    const publicKey = {
+      challenge: new Uint8Array([1, 2, 3, 4]),
+      rp: { name: "Cyber Intel Access Terminal" },
+      user: {
+        id: new Uint8Array([1]),
+        name: "admin",
+        displayName: "Administrator"
+      },
+      pubKeyCredParams: [{ alg: -7, type: "public-key" }],
+      authenticatorSelection: {
+        authenticatorAttachment: "platform",
+        userVerification: "required"
+      }
+    };
+
+    await navigator.credentials.create({ publicKey });
+    alert("Passkey Registration Successful!");
+    window.location.href = "unlock.html";
+  } catch (e) {
+    alert("Error: " + e);
+  }
+}
+</script>
+</body>
+</html>

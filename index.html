@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Biometric Unlock</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="center-box">
+  <h3>>> BOOTING CYBER CORE...</h3>
+  <h3>>> LOADING ENCRYPTION MODULES...</h3>
+  <h3>>> BYPASSING FIREWALL...</h3>
+  <h2 class="glow">READY FOR BIOMETRIC AUTHENTICATION</h2>
+
+  <button onclick="unlockSystem()">TOUCH SENSOR TO UNLOCK</button>
+</div>
+
+<script>
+async function unlockSystem() {
+  const request = {
+    publicKey: {
+      challenge: new Uint8Array([1, 2, 3]),
+      userVerification: "required",
+      timeout: 60000,
+    }
+  };
+
+  try {
+    await navigator.credentials.get(request);
+    window.location.href = "index.html";
+  } catch (e) {
+    alert("Fingerprint Failed / Passkey not found!");
+  }
+}
+</script>
+
+</body>
+</html>
